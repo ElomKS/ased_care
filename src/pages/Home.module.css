@@ -1,0 +1,89 @@
+.hero {
+  padding: 3.5rem 0 3rem;
+  background:
+    radial-gradient(800px 320px at 90% -20%, #fdba74 0%, transparent 70%),
+    radial-gradient(600px 280px at 0% 110%, #bbf7d0 0%, transparent 70%);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.kicker {
+  display: inline-block;
+  background: #fff1e7;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.heroText h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  color: var(--color-primary-dark);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.08rem;
+  max-width: 520px;
+}
+
+.heroImages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.imgMain {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.imgSmall {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.figures {
+  background: #292524;
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.figures h2 {
+  color: #fdba74;
+  margin-bottom: 1.2rem;
+}
+
+.figures .value {
+  color: #fdba74;
+}
+
+.figures .label {
+  color: #d6d3d1;
+}
+
+.historyImage {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 860px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+}
