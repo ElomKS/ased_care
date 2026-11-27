@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import DemoNotice from "../components/DemoNotice";
 import { useLanguage } from "../i18n/useLanguage";
 import styles from "./pages.module.css";
 
@@ -26,6 +27,7 @@ export default function Sponsor() {
 
       <section className={`container ${styles.section}`} style={{ maxWidth: 680 }}>
         <form className={styles.form} onSubmit={onSubmit}>
+          <DemoNotice />
           <div className={styles.field}>
             <label htmlFor="sp-name">{t.donate.nameLabel}</label>
             <input

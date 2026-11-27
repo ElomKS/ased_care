@@ -20,9 +20,30 @@
   box-shadow: var(--shadow-md);
 }
 
+.thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sand-100);
+}
+
 .caption {
   display: block;
   padding: 0.7rem 0.9rem;
   font-size: 0.85rem;
   color: var(--color-text-muted);
+}
+
+.videoText {
+  max-width: 680px;
+  margin-bottom: 1.25rem;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: #0b1f17;
+  box-shadow: var(--shadow-md);
 }

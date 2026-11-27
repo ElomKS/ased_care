@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import Placeholder from "../components/Placeholder";
+import MediaImage from "../components/MediaImage";
 import { useLanguage } from "../i18n/useLanguage";
+import { media } from "../media";
 import styles from "./pages.module.css";
 
 export default function About() {
@@ -34,10 +35,10 @@ export default function About() {
 
       <section className={`container ${styles.split} ${styles.section}`}>
         <div style={{ aspectRatio: "16/9", borderRadius: "var(--radius)", overflow: "hidden" }}>
-          <Placeholder label="Kidal — Quartier Kassabougou" seed="about-kidal" />
+          <MediaImage src={media.heroHousing} alt={t.gallery.caption2006Housing} />
         </div>
         <div style={{ aspectRatio: "16/9", borderRadius: "var(--radius)", overflow: "hidden" }}>
-          <Placeholder label="Enfants accompagnés par ASED" seed="about-children" />
+          <MediaImage src={media.gallery.school} alt={t.gallery.captionSchool} />
         </div>
       </section>
     </>

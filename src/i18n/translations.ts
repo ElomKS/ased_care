@@ -54,6 +54,14 @@ export const translations = {
       historyText:
         "ASED est née dans le quartier Kassabougou à Kidal, au sein de familles démunies. D'abord un soutien entre voisins pour scolariser et nourrir les enfants, l'association a structuré ses actions : état civil, école, santé, alimentation et vêtements.",
       ctaGallery: "Voir la galerie photo",
+      badge: "Association · Kidal, Mali",
+      impactTitle: "Chaque geste change une vie",
+      impactText:
+        "Rejoignez celles et ceux qui rendent l'école, la santé et la dignité accessibles aux enfants de Kidal.",
+      ctaTitle: "Ensemble, faisons la différence",
+      ctaText:
+        "Votre soutien finance concrètement l'éducation, l'alimentation, la santé et l'habillement des enfants accompagnés.",
+      ctaButton: "Soutenir les enfants",
     },
     association: {
       title: "Notre association",
@@ -199,7 +207,7 @@ export const translations = {
     },
     gallery: {
       title: "Galerie photos",
-      intro: "Quelques images de l'histoire d'ASED à Kidal (placeholders à remplacer par les photos de l'association).",
+      intro: "Quelques images de l'histoire et des actions d'ASED à Kidal, issues de la médiathèque de l'association.",
       caption2006Members: "2006 — Membres de ASED",
       caption2006Housing: "2006 — Habitations des familles démunies, quartier Kassabougou, Kidal",
       caption2006Boys: "2006 — Quelques garçons de ASED",
@@ -209,6 +217,9 @@ export const translations = {
       captionSchool: "Enfants à l'école",
       captionMeal: "Le repas de midi",
       captionHealth: "Suivi santé des enfants",
+      videoTitle: "Apprendre à lire à la maison",
+      videoText:
+        "Une vidéo de l'association montrant les apprentissages de la lecture à domicile avec la trésorière, après les cours.",
     },
     donate: {
       title: "Faire un geste",
@@ -221,7 +232,7 @@ export const translations = {
       messageLabel: "Message (optionnel)",
       submit: "Valider mon don",
       success:
-        "Merci ! Votre intention de don a bien été enregistrée. L'association ASED vous recontactera pour finaliser le geste.",
+        "Simulation terminée : aucune donnée n'a été envoyée. Pour soutenir réellement ASED, contactez l'association.",
       infoTitle: "Où va votre don ?",
       info: [
         "Fournitures scolaires et inscriptions",
@@ -237,7 +248,7 @@ export const translations = {
       childLabel: "Âge de l'enfant (indicatif)",
       childOptions: ["Moins de 6 ans", "6 - 12 ans", "13 - 17 ans"],
       submit: "Je souhaite parrainer",
-      success: "Merci ! Votre demande de parrainage a bien été enregistrée. L'association vous recontactera très vite.",
+      success: "Simulation terminée : aucune donnée n'a été envoyée. Pour parrainer réellement un enfant, contactez l'association.",
     },
     contact: {
       title: "Nous contacter",
@@ -246,7 +257,7 @@ export const translations = {
       subjectLabel: "Sujet",
       messageLabel: "Message",
       submit: "Envoyer le message",
-      success: "Merci ! Votre message a bien été envoyé (démo). Nous vous répondrons dès que possible.",
+      success: "Simulation terminée : aucun message n'a été envoyé. Écrivez-nous directement à asedkidal@yahoo.fr.",
       infoTitle: "Coordonnées",
       email: "asedkidal@yahoo.fr",
       city: "Kidal, Mali — Quartier Kassabougou",
@@ -260,8 +271,102 @@ export const translations = {
       rights: "Tous droits réservés.",
       langLabel: "Langue",
     },
+    notFound: {
+      title: "Cette page n'existe pas",
+      text: "Le lien que vous avez suivi est introuvable ou a été déplacé. Retrouvez l'essentiel depuis l'accueil.",
+      cta: "Retour à l'accueil",
+    },
+    donor: {
+      successTitle: "Merci pour votre geste !",
+      successText:
+        "Votre intention de don a bien été enregistrée. L'association ASED vous contactera pour finaliser le don et vous remettre un reçu.",
+      failedTitle: "Le don n'a pas abouti",
+      failedText:
+        "Aucun paiement n'a été effectué. Vous pouvez réessayer ou nous écrire directement pour convenir d'un autre moyen de soutien.",
+      historyTitle: "Historique de vos dons",
+      historyText:
+        "Le suivi individualisé des dons sera disponible lorsque le paiement en ligne sera activé. Pour toute question, contactez l'association.",
+      dashboardTitle: "Espace donateur",
+      dashboardText:
+        "Votre espace donateur centralisera vos dons et vos parrainages. Cette page est actuellement en préparation.",
+      demoNote: "Page de démonstration — aucune donnée bancaire ou personnelle n'est traitée.",
+      cta: "Faire un don",
+    },
+    seo: {
+      "/": {
+        title: "ASED Care — Aide et Soutien à l'Enfant Démuni",
+        description: "Association à Kidal, Mali : éducation, nourriture, santé et habillement pour les enfants démunis.",
+      },
+      "/notre-association": {
+        title: "Notre association — ASED Care",
+        description: "Découvrez ASED Care, association d'aide aux enfants démunis à Kidal, au Mali.",
+      },
+      "/notre-vision": {
+        title: "Notre vision — ASED Care",
+        description: "La vision d'ASED Care : éducation, alimentation et dignité pour chaque enfant de Kidal.",
+      },
+      "/notre-mission": {
+        title: "Notre mission — ASED Care",
+        description: "Identifier, réinsérer à l'école et prendre en charge les enfants démunis de Kidal.",
+      },
+      "/notre-equipe": {
+        title: "Notre équipe — ASED Care",
+        description: "Les bénévoles et membres engagés d'ASED Care à Kidal.",
+      },
+      "/projets-et-programmes": {
+        title: "Projets et Programmes — ASED Care",
+        description: "Programmes d'éducation, d'alimentation, de santé et d'habillement d'ASED Care.",
+      },
+      "/partenariats": {
+        title: "Partenariats — ASED Care",
+        description: "Partenaires locaux, institutionnels et solidaires d'ASED Care à Kidal.",
+      },
+      "/actualites": {
+        title: "Actualités — ASED Care",
+        description: "Les nouvelles des actions menées par ASED Care à Kidal.",
+      },
+      "/galerie": {
+        title: "Galerie photos — ASED Care",
+        description: "Images de l'histoire et des actions d'ASED Care à Kidal.",
+      },
+      "/faire-un-don": {
+        title: "Faire un don — ASED Care",
+        description: "Soutenez l'éducation, la santé et l'alimentation des enfants de Kidal.",
+      },
+      "/parrainer-un-enfant": {
+        title: "Parrainer un enfant — ASED Care",
+        description: "Parrainez un enfant et accompagnez sa scolarité, ses repas et ses soins.",
+      },
+      "/nous-contacter": {
+        title: "Nous contacter — ASED Care",
+        description: "Contactez ASED Care à Kidal : asedkidal@yahoo.fr.",
+      },
+      "/donation-confirmation": {
+        title: "Merci pour votre don — ASED Care",
+        description: "Confirmation de votre intention de don en faveur des enfants de Kidal.",
+      },
+      "/donation-failed": {
+        title: "Don non finalisé — ASED Care",
+        description: "Votre donation n'a pas pu être finalisée. Découvrez les alternatives pour soutenir ASED.",
+      },
+      "/donation-history": {
+        title: "Historique des dons — ASED Care",
+        description: "Espace donateur d'ASED Care : historique de vos soutiens.",
+      },
+      "/donor-dashboard": {
+        title: "Espace donateur — ASED Care",
+        description: "Retrouvez vos dons et vos parrainages dans l'espace donateur ASED Care.",
+      },
+    },
+    form: {
+      demoNotice:
+        "Formulaire de démonstration : aucune donnée bancaire n'est traitée et aucune information n'est envoyée.",
+      demoContact: "Pour un véritable don ou parrainage, écrivez à l'association :",
+      demoContactLink: "asedkidal@yahoo.fr",
+    },
     common: {
       learnMore: "En savoir plus",
+      close: "Fermer",
     },
   },
   en: {
@@ -317,6 +422,14 @@ export const translations = {
       historyText:
         "ASED was born in the Kassabougou neighborhood of Kidal, among destitute families. What began as support between neighbors to send children to school and feed them became a structured association: civil registry, school, health, food and clothing.",
       ctaGallery: "View the photo gallery",
+      badge: "Association · Kidal, Mali",
+      impactTitle: "Every gesture changes a life",
+      impactText:
+        "Join those making school, healthcare and dignity accessible to children in Kidal.",
+      ctaTitle: "Together, let's make a difference",
+      ctaText:
+        "Your support directly funds education, food, healthcare and clothing for the children we accompany.",
+      ctaButton: "Support the children",
     },
     association: {
       title: "Our association",
@@ -462,7 +575,7 @@ export const translations = {
     },
     gallery: {
       title: "Photo gallery",
-      intro: "Some images of ASED's history in Kidal (placeholders to be replaced by the association's photos).",
+      intro: "Images from ASED's history and actions in Kidal, from the association's own media library.",
       caption2006Members: "2006 — ASED members",
       caption2006Housing: "2006 — Homes of destitute families, Kassabougou neighborhood, Kidal",
       caption2006Boys: "2006 — Some ASED boys",
@@ -472,6 +585,9 @@ export const translations = {
       captionSchool: "Children at school",
       captionMeal: "Lunch time",
       captionHealth: "Children's health follow-up",
+      videoTitle: "Learning to read at home",
+      videoText:
+        "A video from the association showing reading lessons at home with the treasurer, after school.",
     },
     donate: {
       title: "Make a gesture",
@@ -484,7 +600,7 @@ export const translations = {
       messageLabel: "Message (optional)",
       submit: "Confirm my donation",
       success:
-        "Thank you! Your donation intention has been recorded. ASED will contact you to finalize the gesture.",
+        "Simulation complete: no data was sent. To really support ASED, please contact the association.",
       infoTitle: "Where does your donation go?",
       info: [
         "School supplies and enrollments",
@@ -500,7 +616,7 @@ export const translations = {
       childLabel: "Child's age (indicative)",
       childOptions: ["Under 6", "6 - 12", "13 - 17"],
       submit: "I want to sponsor",
-      success: "Thank you! Your sponsorship request has been recorded. The association will contact you very soon.",
+      success: "Simulation complete: no data was sent. To sponsor a child for real, please contact the association.",
     },
     contact: {
       title: "Contact us",
@@ -509,7 +625,7 @@ export const translations = {
       subjectLabel: "Subject",
       messageLabel: "Message",
       submit: "Send the message",
-      success: "Thank you! Your message has been sent (demo). We will answer as soon as possible.",
+      success: "Simulation complete: no message was sent. Please email us directly at asedkidal@yahoo.fr.",
       infoTitle: "Contact details",
       email: "asedkidal@yahoo.fr",
       city: "Kidal, Mali — Kassabougou neighborhood",
@@ -523,8 +639,102 @@ export const translations = {
       rights: "All rights reserved.",
       langLabel: "Language",
     },
+    notFound: {
+      title: "Page not found",
+      text: "The link you followed is missing or has moved. Find your way back from the homepage.",
+      cta: "Back to homepage",
+    },
+    donor: {
+      successTitle: "Thank you for your gesture!",
+      successText:
+        "Your donation intention has been recorded. ASED will contact you to complete the donation and send you a receipt.",
+      failedTitle: "The donation did not go through",
+      failedText:
+        "No payment was made. You can try again or write to us directly to arrange another way to support the association.",
+      historyTitle: "Your donation history",
+      historyText:
+        "Individual donation tracking will be available once online payments are enabled. Please contact the association with any question.",
+      dashboardTitle: "Donor space",
+      dashboardText:
+        "Your donor space will bring together your donations and sponsorships. This page is currently being prepared.",
+      demoNote: "Demonstration page — no bank or personal data is processed.",
+      cta: "Make a donation",
+    },
+    seo: {
+      "/": {
+        title: "ASED Care — Aid and Support for the Destitute Child",
+        description: "Association in Kidal, Mali: education, food, healthcare and clothing for destitute children.",
+      },
+      "/notre-association": {
+        title: "Our association — ASED Care",
+        description: "Learn about ASED Care, an association supporting destitute children in Kidal, Mali.",
+      },
+      "/notre-vision": {
+        title: "Our vision — ASED Care",
+        description: "ASED Care's vision: education, food and dignity for every child in Kidal.",
+      },
+      "/notre-mission": {
+        title: "Our mission — ASED Care",
+        description: "Identify, reintegrate into school and care for destitute children in Kidal.",
+      },
+      "/notre-equipe": {
+        title: "Our team — ASED Care",
+        description: "The committed volunteers and board members of ASED Care in Kidal.",
+      },
+      "/projets-et-programmes": {
+        title: "Projects and Programs — ASED Care",
+        description: "ASED Care's education, food, healthcare and clothing programs.",
+      },
+      "/partenariats": {
+        title: "Partnerships — ASED Care",
+        description: "Local, institutional and solidarity partners of ASED Care in Kidal.",
+      },
+      "/actualites": {
+        title: "News — ASED Care",
+        description: "News from ASED Care's actions in Kidal.",
+      },
+      "/galerie": {
+        title: "Photo gallery — ASED Care",
+        description: "Images from the history and actions of ASED Care in Kidal.",
+      },
+      "/faire-un-don": {
+        title: "Donate — ASED Care",
+        description: "Support education, healthcare and food for children in Kidal.",
+      },
+      "/parrainer-un-enfant": {
+        title: "Sponsor a child — ASED Care",
+        description: "Sponsor a child and support their schooling, meals and healthcare.",
+      },
+      "/nous-contacter": {
+        title: "Contact us — ASED Care",
+        description: "Contact ASED Care in Kidal: asedkidal@yahoo.fr.",
+      },
+      "/donation-confirmation": {
+        title: "Thank you for your donation — ASED Care",
+        description: "Confirmation of your donation intention for children in Kidal.",
+      },
+      "/donation-failed": {
+        title: "Donation not completed — ASED Care",
+        description: "Your donation could not be completed. Discover other ways to support ASED.",
+      },
+      "/donation-history": {
+        title: "Donation history — ASED Care",
+        description: "ASED Care donor space: history of your support.",
+      },
+      "/donor-dashboard": {
+        title: "Donor space — ASED Care",
+        description: "Find your donations and sponsorships in the ASED Care donor space.",
+      },
+    },
+    form: {
+      demoNotice:
+        "Demonstration form: no bank data is processed and no information is sent.",
+      demoContact: "For a real donation or sponsorship, write to the association:",
+      demoContactLink: "asedkidal@yahoo.fr",
+    },
     common: {
       learnMore: "Learn more",
+      close: "Close",
     },
   },
 } as const;

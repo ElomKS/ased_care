@@ -29,9 +29,6 @@ export default function Footer() {
         <div>
           <h3 className={styles.brand}>ASED Care</h3>
           <p>{t.footer.about}</p>
-          <p className={styles.email}>
-            <a href="mailto:asedkidal@yahoo.fr">asedkidal@yahoo.fr</a>
-          </p>
         </div>
 
         <FooterGroup title={t.footer.links}>

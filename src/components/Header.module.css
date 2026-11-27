@@ -2,9 +2,10 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 251 245 / 0.94);
-  backdrop-filter: blur(8px);
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 14px rgb(8 38 28 / 0.04);
 }
 
 .inner {
@@ -19,7 +20,8 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
+  flex-shrink: 0;
 }
 
 .logoMark {
@@ -27,10 +29,11 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: var(--color-primary);
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--green-700), var(--green-900));
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 14px rgb(28 118 85 / 0.25);
 }
 
 .logoText {
@@ -40,22 +43,24 @@
 }
 
 .logoText strong {
-  color: var(--color-primary-dark);
+  color: var(--green-900);
   font-size: 1.05rem;
+  letter-spacing: -0.02em;
 }
 
 .logoText small {
-  color: var(--color-text-muted);
-  font-size: 0.68rem;
+  color: var(--muted);
+  font-size: 0.66rem;
 }
 
 .burger {
   display: none;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 0.35rem 0.6rem;
   font-size: 1.2rem;
+  color: var(--green-900);
 }
 
 .navWrap {
@@ -70,35 +75,38 @@
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 0.2rem;
+  gap: 0.1rem;
 }
 
 .nav > a,
 .dropdownToggle {
-  padding: 0.45rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.91rem;
-  color: var(--color-text);
+  padding: 0.45rem 0.58rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: var(--ink);
   background: none;
   border: none;
   white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .nav > a:hover,
 .dropdownToggle:hover,
 .nav > a.active {
-  color: var(--color-primary);
-  background: #fff1e7;
+  color: var(--green-800);
+  background: var(--green-100);
 }
 
 .cta {
-  background: var(--color-primary) !important;
+  background: var(--green-700) !important;
   color: #fff !important;
-  font-weight: 600;
+  font-weight: 650 !important;
+  padding-inline: 0.9rem !important;
 }
 
 .cta:hover {
-  background: var(--color-primary-dark) !important;
+  background: var(--green-900) !important;
   color: #fff !important;
 }
 
@@ -114,7 +122,7 @@
 }
 
 .caret {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   transition: transform 0.15s ease;
 }
 
@@ -123,8 +131,8 @@
 }
 
 .dropdownActive .dropdownToggle {
-  color: var(--color-primary);
-  background: #fff1e7;
+  color: var(--green-800);
+  background: var(--green-100);
 }
 
 .dropdownMenu {
@@ -132,12 +140,12 @@
   top: 100%;
   left: 0;
   margin-top: 6px;
-  min-width: 230px;
+  min-width: 235px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 14px;
   box-shadow: var(--shadow-md);
-  padding: 0.4rem;
+  padding: 0.45rem;
   display: none;
   flex-direction: column;
   z-index: 60;
@@ -168,22 +176,21 @@
 }
 
 .dropdownMenu a {
-  padding: 0.5rem 0.7rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
 }
-
 
 .dropdownMenu a:hover,
 .dropdownMenu a.active {
-  background: #fff1e7;
-  color: var(--color-primary);
+  background: var(--green-100);
+  color: var(--green-800);
 }
 
 .langs {
   display: flex;
-  gap: 0.12rem;
-  margin-left: 0.15rem;
+  gap: 0.15rem;
+  margin-left: 0.2rem;
   align-items: center;
 }
 
@@ -192,16 +199,22 @@
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   border-radius: 8px;
-  padding: 0.2rem 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
+  padding: 0.22rem 0.38rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
   line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.langBtn:hover {
+  border-color: var(--green-600);
+  color: var(--green-800);
 }
 
 .langActive {
-  background: var(--color-secondary);
-  border-color: var(--color-secondary);
+  background: var(--green-700);
+  border-color: var(--green-700);
   color: #fff;
 }
 
@@ -223,6 +236,7 @@
     flex-wrap: nowrap;
     padding: 0.75rem 1.25rem 1.25rem;
     gap: 0.5rem;
+    box-shadow: var(--shadow-md);
   }
 
   .navWrap.open {

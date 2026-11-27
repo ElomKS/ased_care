@@ -1,24 +1,25 @@
 import { useState } from "react";
 import Lightbox from "../components/Lightbox";
-import Placeholder from "../components/Placeholder";
+import MediaImage from "../components/MediaImage";
 import { useLanguage } from "../i18n/useLanguage";
+import { media } from "../media";
 import styles from "./pages.module.css";
 import gallery from "./Gallery.module.css";
 
 export default function Gallery() {
   const { t } = useLanguage();
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
 
   const photos = [
-    { label: t.gallery.caption2006Members, seed: "g-2006-members" },
-    { label: t.gallery.caption2006Housing, seed: "g-2006-housing" },
-    { label: t.gallery.caption2006Boys, seed: "g-2006-boys" },
-    { label: t.gallery.caption2008Families, seed: "g-2008-families" },
-    { label: t.gallery.caption2006Girls, seed: "g-2006-girls" },
-    { label: t.gallery.caption2006Family, seed: "g-2006-family" },
-    { label: t.gallery.captionSchool, seed: "g-school" },
-    { label: t.gallery.captionMeal, seed: "g-meal" },
-    { label: t.gallery.captionHealth, seed: "g-health" },
+    { label: t.gallery.caption2006Members, src: media.gallery.members },
+    { label: t.gallery.caption2006Housing, src: media.gallery.housing },
+    { label: t.gallery.caption2006Boys, src: media.gallery.boys },
+    { label: t.gallery.caption2008Families, src: media.gallery.families },
+    { label: t.gallery.caption2006Girls, src: media.gallery.girls },
+    { label: t.gallery.caption2006Family, src: media.gallery.family },
+    { label: t.gallery.captionSchool, src: media.gallery.school },
+    { label: t.gallery.captionMeal, src: media.gallery.meal },
+    { label: t.gallery.captionHealth, src: media.gallery.health },
   ];
 
   return (
@@ -32,15 +33,15 @@ export default function Gallery() {
 
       <section className={`container ${styles.section}`}>
         <div className={gallery.grid}>
-          {photos.map((photo) => (
+          {photos.map((photo, index) => (
             <button
-              key={photo.seed}
+              key={photo.src + photo.label}
               type="button"
               className={gallery.item}
-              onClick={() => setSelected(photo.label)}
+              onClick={() => setSelected(index)}
             >
-              <div style={{ aspectRatio: "4/3" }}>
-                <Placeholder label={photo.label} seed={photo.seed} />
+              <div className={gallery.thumb}>
+                <MediaImage src={photo.src} alt={photo.label} />
               </div>
               <span className={gallery.caption}>{photo.label}</span>
             </button>
@@ -48,7 +49,22 @@ export default function Gallery() {
         </div>
       </section>
 
-      {selected && <Lightbox label={selected} onClose={() => setSelected(null)} />}
+      <section className={`container ${styles.section}`}>
+        <h2>{t.gallery.videoTitle}</h2>
+        <p className={gallery.videoText}>{t.gallery.videoText}</p>
+        <video className={gallery.video} controls preload="metadata" poster={media.gallery.school}>
+          <source src={media.video} type="video/mp4" />
+          {t.gallery.videoTitle}
+        </video>
+      </section>
+
+      {selected !== null && (
+        <Lightbox
+          src={photos[selected].src}
+          label={photos[selected].label}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </>
   );
 }

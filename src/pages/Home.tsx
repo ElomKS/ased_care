@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import Placeholder from "../components/Placeholder";
+import MediaImage from "../components/MediaImage";
 import { useLanguage } from "../i18n/useLanguage";
+import { media } from "../media";
 import styles from "./pages.module.css";
 import home from "./Home.module.css";
 
@@ -14,10 +15,10 @@ export default function Home() {
       <section className={home.hero}>
         <div className={`container ${home.heroGrid}`}>
           <div className={home.heroText}>
-            <p className={home.kicker}>ASED Care · Kidal, Mali</p>
+            <span className={home.kicker}>{t.home.badge}</span>
             <h1>{t.home.tagline}</h1>
             <p className={home.subtitle}>{t.home.subtitle}</p>
-            <div className={styles.actions}>
+            <div className={`${styles.actions} ${home.heroActions}`}>
               <Link to="/faire-un-don" className={styles.btn}>
                 {t.home.ctaDon}
               </Link>
@@ -25,23 +26,42 @@ export default function Home() {
                 {t.home.ctaDiscover}
               </Link>
             </div>
+            <div className={home.heroNotes}>
+              <span>✓ {t.home.pillars[0].title}</span>
+              <span>✓ {t.home.pillars[1].title}</span>
+              <span>✓ {t.home.pillars[2].title}</span>
+              <span>✓ {t.home.pillars[3].title}</span>
+            </div>
           </div>
-          <div className={home.heroImages}>
+
+          <div className={home.heroVisual}>
             <div className={home.imgMain}>
-              <Placeholder label="Membres & enfants d'ASED — Kidal" seed="hero-family" />
+              <MediaImage
+                src={media.heroFamily}
+                alt="Membres et enfants d'ASED à Kidal"
+                loading="eager"
+              />
             </div>
             <div className={home.imgSmall}>
-              <Placeholder label="Quartier Kassabougou" seed="hero-housing" />
+              <MediaImage
+                src={media.heroHousing}
+                alt="Habitations des familles démunies, quartier Kassabougou"
+              />
             </div>
             <div className={home.imgSmall}>
-              <Placeholder label="Enfants de ASED" seed="hero-children" />
+              <MediaImage src={media.heroChildren} alt="Enfants accompagnés par ASED" />
+            </div>
+            <div className={home.floatCard}>
+              <strong>1999</strong>
+              <span>Kidal, Mali</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className={`container ${styles.section}`}>
-        <h2>{t.home.actionsTitle}</h2>
+        <span className="eyebrow">ASED Care</span>
+        <h2 className="sectionTitle">{t.home.actionsTitle}</h2>
         <div className={`${styles.grid} ${styles.grid4}`}>
           {t.home.pillars.map((pillar, i) => (
             <article key={pillar.title} className={styles.card}>
@@ -55,6 +75,7 @@ export default function Home() {
 
       <section className={home.figures}>
         <div className="container">
+          <span className={`eyebrow ${home.figuresEyebrow}`}>ASED Care</span>
           <h2>{t.home.figuresTitle}</h2>
           <div className={`${styles.grid} ${styles.grid4}`}>
             {t.home.figures.map((fig) => (
@@ -69,8 +90,9 @@ export default function Home() {
 
       <section className={`container ${styles.split} ${styles.section}`}>
         <div>
-          <h2>{t.home.historyTitle}</h2>
-          <p style={{ color: "var(--color-text-muted)" }}>{t.home.historyText}</p>
+          <span className="eyebrow">Kidal · Mali</span>
+          <h2 className="sectionTitle">{t.home.historyTitle}</h2>
+          <p className="lead">{t.home.historyText}</p>
           <div className={styles.actions}>
             <Link to="/galerie" className={`${styles.btn} ${styles.btnSecondary}`}>
               {t.home.ctaGallery}
@@ -81,7 +103,20 @@ export default function Home() {
           </div>
         </div>
         <div className={home.historyImage}>
-          <Placeholder label="2006 — Photo des membres de ASED" seed="history-2006" />
+          <MediaImage src={media.historyMembers} alt="2006 — Photo des membres d'ASED" />
+        </div>
+      </section>
+
+      <section className={home.impact}>
+        <div className={`container ${home.impactInner}`}>
+          <div>
+            <span className={`eyebrow ${home.impactEyebrow}`}>{t.nav.donate}</span>
+            <h2>{t.home.impactTitle}</h2>
+            <p>{t.home.impactText}</p>
+          </div>
+          <Link to="/faire-un-don" className={home.impactBtn}>
+            {t.home.ctaButton} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </>

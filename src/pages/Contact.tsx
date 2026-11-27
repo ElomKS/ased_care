@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import DemoNotice from "../components/DemoNotice";
 import { useLanguage } from "../i18n/useLanguage";
 import styles from "./pages.module.css";
 
@@ -25,6 +26,7 @@ export default function Contact() {
 
       <section className={`container ${styles.split} ${styles.section}`}>
         <form className={styles.form} onSubmit={onSubmit}>
+          <DemoNotice />
           <div className={styles.field}>
             <label htmlFor="ct-email">{t.contact.emailLabel}</label>
             <input
