@@ -20,7 +20,7 @@
 
 .image {
   aspect-ratio: 4 / 3;
-  background: #0b1f17;
+  background: var(--terra-950);
   display: grid;
   place-items: center;
   overflow: hidden;

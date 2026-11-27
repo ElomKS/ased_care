@@ -1,35 +1,38 @@
 :root {
-  /* Identité ASED modernisée : vert forêt + terre cuite + sable */
-  --green-950: #08261c;
-  --green-900: #0d3b2c;
-  --green-800: #15543e;
-  --green-700: #1c7655;
-  --green-600: #279a6c;
-  --green-100: #e7f4ec;
-  --clay: #d97745;
-  --clay-dark: #b75a2d;
-  --gold: #e5a93b;
-  --sand-50: #fcfaf6;
-  --sand-100: #f5efe4;
-  --ink: #13231d;
-  --muted: #5d6b63;
+  /* Identité ASED modernisée : orange d'origine (#f28100) + vert clair d'origine (#d1d900) + sable chaud */
+  --terra-950: #2f1202;
+  --terra-900: #4a1e04;
+  --terra-800: #5a2405;
+  --terra-700: #7a2f06;
+  --terra-600: #8f3d08;
+  --terra-100: #f9e7cf;
+  --orange: #f28100;
+  --orange-dark: #a85600;
+  --lime: #d1d900;
+  --gold: #e8a13a;
+  --clay: var(--orange);
+  --clay-dark: var(--orange-dark);
+  --sand-50: #fff8ee;
+  --sand-100: #f7ead9;
+  --ink: #2a1400;
+  --muted: #6f4a2f;
 
   /* Alias conservés pour les composants existants */
-  --color-primary: var(--green-700);
-  --color-primary-dark: var(--green-900);
-  --color-secondary: var(--green-600);
-  --color-gold: var(--gold);
+  --color-primary: var(--orange);
+  --color-primary-dark: var(--orange-dark);
+  --color-secondary: var(--lime);
+  --color-gold: var(--orange-dark);
   --color-bg: var(--sand-50);
   --color-surface: #ffffff;
   --color-text: var(--ink);
   --color-text-muted: var(--muted);
-  --color-border: #e2e8e3;
+  --color-border: #eadbc7;
 
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 1px 3px rgb(8 38 28 / 0.06);
-  --shadow-md: 0 12px 32px rgb(8 38 28 / 0.10);
-  --shadow-lg: 0 24px 64px rgb(8 38 28 / 0.14);
+  --shadow-sm: 0 1px 3px rgb(90 36 5 / 0.06);
+  --shadow-md: 0 12px 32px rgb(90 36 5 / 0.10);
+  --shadow-lg: 0 24px 64px rgb(90 36 5 / 0.14);
   --container: 1180px;
 }
 
@@ -55,7 +58,7 @@ body {
 h1, h2, h3, h4 {
   line-height: 1.14;
   letter-spacing: -0.025em;
-  color: var(--green-950);
+  color: var(--terra-950);
 }
 
 p {
@@ -78,14 +81,14 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--clay);
+  outline: 3px solid var(--orange-dark);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--green-100);
-  color: var(--green-900);
+  background: #ffe0a3;
+  color: var(--ink);
 }
 
 .container {
@@ -102,7 +105,7 @@ button {
   letter-spacing: 0.14em;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--green-700);
+  color: var(--orange-dark);
 }
 
 .eyebrow::before {

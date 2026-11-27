@@ -3,17 +3,17 @@
   overflow: hidden;
   padding: 5rem 0 4.5rem;
   background:
-    radial-gradient(720px 360px at 88% -10%, rgb(229 169 59 / 0.26), transparent 70%),
-    radial-gradient(620px 360px at -10% 110%, rgb(39 154 108 / 0.35), transparent 70%),
-    linear-gradient(135deg, var(--green-950), var(--green-800));
-  color: #fff;
+    radial-gradient(720px 360px at 88% -10%, rgb(209 217 0 / 0.32), transparent 70%),
+    radial-gradient(620px 360px at -10% 110%, rgb(168 84 22 / 0.22), transparent 70%),
+    linear-gradient(135deg, #ffb347 0%, #f28100 55%, #ff941f 100%);
+  color: var(--ink);
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(90 36 5 / 0.10) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: linear-gradient(90deg, transparent, #000 60%);
   pointer-events: none;
@@ -32,10 +32,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgb(255 255 255 / 0.12);
-  border: 1px solid rgb(255 255 255 / 0.2);
-  color: #fff;
-  font-weight: 650;
+  background: rgb(255 255 255 / 0.38);
+  border: 1px solid rgb(90 36 5 / 0.14);
+  color: var(--ink);
+  font-weight: 750;
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -49,11 +49,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--orange-dark);
 }
 
 .heroText h1 {
-  color: #fff;
+  color: var(--ink);
   font-size: clamp(2.4rem, 5.2vw, 3.9rem);
   letter-spacing: -0.045em;
   max-width: 16ch;
@@ -61,9 +61,10 @@
 }
 
 .subtitle {
-  color: rgb(255 255 255 / 0.82);
+  color: var(--terra-800);
   font-size: 1.1rem;
   max-width: 560px;
+  font-weight: 500;
 }
 
 .heroActions {
@@ -72,30 +73,32 @@
 
 .heroActions a {
   border-radius: 999px;
-  font-weight: 650;
+  font-weight: 750;
+  color: var(--ink);
 }
 
 .heroActions a:first-child {
-  background: var(--clay);
-  border-color: var(--clay);
-  box-shadow: 0 10px 24px rgb(217 119 69 / 0.3);
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 10px 24px rgb(90 36 5 / 0.22);
 }
 
 .heroActions a:first-child:hover {
-  background: var(--clay-dark);
-  border-color: var(--clay-dark);
+  background: #ff941f;
+  border-color: #ff941f;
+  color: var(--ink);
 }
 
 .heroActions a:last-child {
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.45);
-  color: #fff;
+  background: rgb(255 255 255 / 0.28);
+  border-color: rgb(90 36 5 / 0.35);
+  color: var(--ink);
   box-shadow: none;
 }
 
 .heroActions a:last-child:hover {
-  background: rgb(255 255 255 / 0.18);
-  color: #fff;
+  background: rgb(255 255 255 / 0.45);
+  color: var(--ink);
 }
 
 .heroNotes {
@@ -104,11 +107,12 @@
   gap: 0.55rem 1.1rem;
   margin-top: 2rem;
   font-size: 0.82rem;
-  color: rgb(255 255 255 / 0.75);
+  font-weight: 600;
+  color: var(--terra-800);
 }
 
 .heroNotes span::first-letter {
-  color: var(--gold);
+  color: var(--orange-dark);
 }
 
 .heroVisual {
@@ -139,8 +143,8 @@
   position: absolute;
   left: -1.5rem;
   bottom: -1.5rem;
-  background: #fff;
-  color: var(--green-900);
+  background: var(--terra-950);
+  color: #fff;
   padding: 0.85rem 1.25rem;
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -150,13 +154,14 @@
 }
 
 .floatCard strong {
+  color: var(--lime);
   font-size: 1.55rem;
   letter-spacing: -0.04em;
 }
 
 .floatCard span {
   font-size: 0.75rem;
-  color: var(--muted);
+  color: rgb(255 255 255 / 0.78);
 }
 
 .figures {
@@ -164,17 +169,17 @@
   padding: 3.5rem 0;
   color: #fff;
   background:
-    radial-gradient(600px 260px at 90% 0%, rgb(39 154 108 / 0.28), transparent 70%),
-    var(--green-950);
+    radial-gradient(600px 260px at 90% 0%, rgb(209 217 0 / 0.18), transparent 70%),
+    linear-gradient(120deg, #7a2f06, #4a1e04);
 }
 
 .figuresEyebrow {
-  color: var(--gold);
+  color: var(--lime);
   margin-bottom: 0.75rem;
 }
 
 .figuresEyebrow::before {
-  background: var(--gold);
+  background: currentColor;
 }
 
 .figures h2 {
@@ -193,7 +198,7 @@
   margin: 1rem 0 4rem;
   padding: 3rem 0;
   background:
-    radial-gradient(500px 220px at 10% 120%, rgb(229 169 59 / 0.22), transparent 70%),
+    radial-gradient(500px 220px at 10% 120%, rgb(232 161 58 / 0.22), transparent 70%),
     var(--sand-100);
   border-block: 1px solid var(--color-border);
 }
@@ -223,17 +228,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  background: var(--green-800);
+  background: var(--terra-800);
   color: #fff;
   padding: 0.9rem 1.7rem;
   border-radius: 999px;
   font-weight: 650;
-  box-shadow: 0 8px 20px rgb(21 84 62 / 0.25);
+  box-shadow: 0 8px 20px rgb(90 36 5 / 0.25);
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
 .impactBtn:hover {
-  background: var(--green-900);
+  background: var(--terra-900);
   color: #fff;
   transform: translateY(-2px);
 }

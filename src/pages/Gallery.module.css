@@ -44,6 +44,6 @@
   max-width: 860px;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius);
-  background: #0b1f17;
+  background: var(--terra-950);
   box-shadow: var(--shadow-md);
 }
