@@ -5,7 +5,7 @@ import { media } from "../media";
 import styles from "./pages.module.css";
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <>
@@ -27,7 +27,7 @@ export default function About() {
           ))}
         </div>
         <div className={styles.actions}>
-          <Link to="/notre-vision" className={styles.btn}>
+          <Link to={href("/notre-vision")} className={styles.btn}>
             {t.association.cta}
           </Link>
         </div>

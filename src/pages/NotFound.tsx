@@ -4,7 +4,7 @@ import styles from "./pages.module.css";
 import local from "./NotFound.module.css";
 
 export default function NotFound() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <section className={local.wrap}>
@@ -14,10 +14,10 @@ export default function NotFound() {
         <h1>{t.notFound.title}</h1>
         <p>{t.notFound.text}</p>
         <div className={styles.actions}>
-          <Link to="/" className={styles.btn}>
+          <Link to={href("/")} className={styles.btn}>
             {t.notFound.cta}
           </Link>
-          <Link to="/nous-contacter" className={`${styles.btn} ${styles.btnSecondary}`}>
+          <Link to={href("/nous-contacter")} className={`${styles.btn} ${styles.btnSecondary}`}>
             {t.nav.contact}
           </Link>
         </div>

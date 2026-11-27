@@ -4,7 +4,7 @@ import { useLanguage } from "../i18n/useLanguage";
 import styles from "./pages.module.css";
 
 export default function Team() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <>
@@ -35,7 +35,7 @@ export default function Team() {
           <h3>{t.team.joinTitle}</h3>
           <p>{t.team.joinText}</p>
           <div className={styles.actions}>
-            <Link to="/nous-contacter" className={styles.btn}>
+            <Link to={href("/nous-contacter")} className={styles.btn}>
               {t.team.cta}
             </Link>
           </div>

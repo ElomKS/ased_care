@@ -16,7 +16,7 @@ export default function Seo() {
   const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const metaMap = t.seo as unknown as Record<string, Meta>;
   const meta: Meta = metaMap[path] ?? {
-    title: `${t.notFound.title} — ASED Care`,
+    title: `${t.notFound.title} — ${t.brand.name}`,
     description: t.notFound.text,
   };
 

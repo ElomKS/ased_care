@@ -40,7 +40,7 @@ export default function Donate() {
                   }
                   onClick={() => setAmount(preset)}
                 >
-                  {preset} €
+                  {preset} {t.donate.currency}
                 </button>
               ))}
             </div>

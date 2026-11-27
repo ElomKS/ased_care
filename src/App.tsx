@@ -27,6 +27,30 @@ const legacyRedirects: Record<string, string> = {
   "/don": "/faire-un-don",
 };
 
+const legacyUsaRedirects: Record<string, string> = Object.fromEntries(
+  Object.entries(legacyRedirects).map(([from, to]) => [`/usa${from}`, `/usa${to}`]),
+);
+
+/** Mêmes pages pour le Mali et ASED USA ; les contenus viennent du contexte. */
+const pageRoutes = [
+  { slug: "/", Component: Home },
+  { slug: "/notre-association", Component: About },
+  { slug: "/notre-vision", Component: Vision },
+  { slug: "/notre-mission", Component: Mission },
+  { slug: "/notre-equipe", Component: Team },
+  { slug: "/projets-et-programmes", Component: Projects },
+  { slug: "/partenariats", Component: Partnerships },
+  { slug: "/actualites", Component: News },
+  { slug: "/galerie", Component: Gallery },
+  { slug: "/faire-un-don", Component: Donate },
+  { slug: "/parrainer-un-enfant", Component: Sponsor },
+  { slug: "/nous-contacter", Component: Contact },
+  { slug: "/donation-confirmation", Component: Donor },
+  { slug: "/donation-failed", Component: Donor },
+  { slug: "/donation-history", Component: Donor },
+  { slug: "/donor-dashboard", Component: Donor },
+];
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -43,26 +67,16 @@ export default function App() {
       <Header />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/notre-association" element={<About />} />
-          <Route path="/notre-vision" element={<Vision />} />
-          <Route path="/notre-mission" element={<Mission />} />
-          <Route path="/notre-equipe" element={<Team />} />
-          <Route path="/projets-et-programmes" element={<Projects />} />
-          <Route path="/partenariats" element={<Partnerships />} />
-          <Route path="/actualites" element={<News />} />
-          <Route path="/galerie" element={<Gallery />} />
-          <Route path="/faire-un-don" element={<Donate />} />
-          <Route path="/parrainer-un-enfant" element={<Sponsor />} />
-          <Route path="/nous-contacter" element={<Contact />} />
+          {pageRoutes.map(({ slug, Component }) => (
+            <Route key={`mali-${slug}`} path={slug} element={<Component />} />
+          ))}
 
-          {/* Pages système héritées de GiveWP */}
-          <Route path="/donation-confirmation" element={<Donor />} />
-          <Route path="/donation-failed" element={<Donor />} />
-          <Route path="/donation-history" element={<Donor />} />
-          <Route path="/donor-dashboard" element={<Donor />} />
+          {pageRoutes.map(({ slug, Component }) => {
+            const path = slug === "/" ? "/usa" : `/usa${slug}`;
+            return <Route key={`usa-${slug}`} path={path} element={<Component />} />;
+          })}
 
-          {Object.entries(legacyRedirects).map(([from, to]) => (
+          {Object.entries({ ...legacyRedirects, ...legacyUsaRedirects }).map(([from, to]) => (
             <Route key={from} path={from} element={<Navigate to={to} replace />} />
           ))}
 

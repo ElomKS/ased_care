@@ -5,10 +5,11 @@ import { media } from "../media";
 import styles from "./pages.module.css";
 import home from "./Home.module.css";
 
-const icons = ["🎓", "🍽", "🩺", "👕"];
-
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, href, isUsa } = useLanguage();
+  const icons = isUsa
+    ? ["👕", "🍽", "🧸", "🤝"]
+    : ["🎓", "🍽", "🩺", "👕"];
 
   return (
     <>
@@ -19,10 +20,10 @@ export default function Home() {
             <h1>{t.home.tagline}</h1>
             <p className={home.subtitle}>{t.home.subtitle}</p>
             <div className={`${styles.actions} ${home.heroActions}`}>
-              <Link to="/faire-un-don" className={styles.btn}>
+              <Link to={href("/faire-un-don")} className={styles.btn}>
                 {t.home.ctaDon}
               </Link>
-              <Link to="/notre-mission" className={`${styles.btn} ${styles.btnSecondary}`}>
+              <Link to={href("/notre-mission")} className={`${styles.btn} ${styles.btnSecondary}`}>
                 {t.home.ctaDiscover}
               </Link>
             </div>
@@ -38,29 +39,26 @@ export default function Home() {
             <div className={home.imgMain}>
               <MediaImage
                 src={media.heroFamily}
-                alt="Membres et enfants d'ASED à Kidal"
+                alt={t.home.heroAltMain}
                 loading="eager"
               />
             </div>
             <div className={home.imgSmall}>
-              <MediaImage
-                src={media.heroHousing}
-                alt="Habitations des familles démunies, quartier Kassabougou"
-              />
+              <MediaImage src={media.heroHousing} alt={t.home.heroAltHousing} />
             </div>
             <div className={home.imgSmall}>
-              <MediaImage src={media.heroChildren} alt="Enfants accompagnés par ASED" />
+              <MediaImage src={media.heroChildren} alt={t.home.heroAltChildren} />
             </div>
             <div className={home.floatCard}>
-              <strong>1999</strong>
-              <span>Kidal, Mali</span>
+              <strong>{t.home.floatYear}</strong>
+              <span>{t.home.floatPlace}</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className={`container ${styles.section}`}>
-        <span className="eyebrow">ASED Care</span>
+        <span className="eyebrow">{t.home.brandEyebrow}</span>
         <h2 className="sectionTitle">{t.home.actionsTitle}</h2>
         <div className={`${styles.grid} ${styles.grid4}`}>
           {t.home.pillars.map((pillar, i) => (
@@ -75,7 +73,7 @@ export default function Home() {
 
       <section className={home.figures}>
         <div className="container">
-          <span className={`eyebrow ${home.figuresEyebrow}`}>ASED Care</span>
+          <span className={`eyebrow ${home.figuresEyebrow}`}>{t.home.brandEyebrow}</span>
           <h2>{t.home.figuresTitle}</h2>
           <div className={`${styles.grid} ${styles.grid4}`}>
             {t.home.figures.map((fig) => (
@@ -90,20 +88,20 @@ export default function Home() {
 
       <section className={`container ${styles.split} ${styles.section}`}>
         <div>
-          <span className="eyebrow">Kidal · Mali</span>
+          <span className="eyebrow">{t.home.historyEyebrow}</span>
           <h2 className="sectionTitle">{t.home.historyTitle}</h2>
           <p className="lead">{t.home.historyText}</p>
           <div className={styles.actions}>
-            <Link to="/galerie" className={`${styles.btn} ${styles.btnSecondary}`}>
+            <Link to={href("/galerie")} className={`${styles.btn} ${styles.btnSecondary}`}>
               {t.home.ctaGallery}
             </Link>
-            <Link to="/notre-association" className={styles.btn}>
+            <Link to={href("/notre-association")} className={styles.btn}>
               {t.nav.association}
             </Link>
           </div>
         </div>
         <div className={home.historyImage}>
-          <MediaImage src={media.historyMembers} alt="2006 — Photo des membres d'ASED" />
+          <MediaImage src={media.historyMembers} alt={t.home.historyAlt} />
         </div>
       </section>
 
@@ -114,7 +112,7 @@ export default function Home() {
             <h2>{t.home.impactTitle}</h2>
             <p>{t.home.impactText}</p>
           </div>
-          <Link to="/faire-un-don" className={home.impactBtn}>
+          <Link to={href("/faire-un-don")} className={home.impactBtn}>
             {t.home.ctaButton} <span aria-hidden="true">→</span>
           </Link>
         </div>

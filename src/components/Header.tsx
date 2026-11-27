@@ -14,7 +14,7 @@ const associationLinks = [
 ];
 
 export default function Header() {
-  const { t, lang, setLang } = useLanguage();
+  const { t, lang, setLang, href, isUsa } = useLanguage();
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -57,11 +57,11 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link to="/" className={styles.logo} onClick={close}>
+        <Link to={href("/")} className={styles.logo} onClick={close}>
           <span className={styles.logoMark}>♥</span>
           <span className={styles.logoText}>
-            <strong>ASED Care</strong>
-            <small>Aide et Soutien à l'Enfant Démuni</small>
+            <strong>{t.brand.name}</strong>
+            <small>{t.brand.tagline}</small>
           </span>
         </Link>
 
@@ -69,7 +69,7 @@ export default function Header() {
           type="button"
           className={styles.burger}
           onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
+          aria-label={t.common.menu}
           aria-expanded={open}
         >
           {open ? "✕" : "☰"}
@@ -77,7 +77,7 @@ export default function Header() {
 
         <div className={`${styles.navWrap} ${open ? styles.open : ""}`}>
           <nav className={styles.nav}>
-            <NavLink to="/" end onClick={close}>
+            <NavLink to={href("/")} end onClick={close}>
               {t.nav.home}
             </NavLink>
 
@@ -96,27 +96,34 @@ export default function Header() {
               </button>
               <div className={`${styles.dropdownMenu} ${dropdown ? styles.dropdownOpen : ""}`}>
                 {associationLinks.map((link) => (
-                  <NavLink key={link.to} to={link.to} onClick={close}>
+                  <NavLink key={link.to} to={href(link.to)} onClick={close}>
                     {t.nav[link.key]}
                   </NavLink>
                 ))}
               </div>
             </div>
 
-            <NavLink to="/partenariats" onClick={close}>
+            <NavLink to={href("/partenariats")} onClick={close}>
               {t.nav.partnerships}
             </NavLink>
-            <NavLink to="/actualites" onClick={close}>
+            <NavLink to={href("/actualites")} onClick={close}>
               {t.nav.news}
             </NavLink>
-            <NavLink to="/galerie" onClick={close}>
+            <NavLink to={href("/galerie")} onClick={close}>
               {t.nav.gallery}
             </NavLink>
-            <NavLink to="/parrainer-un-enfant" onClick={close}>
+            <NavLink to={href("/parrainer-un-enfant")} onClick={close}>
               {t.nav.sponsor}
             </NavLink>
-            <NavLink to="/faire-un-don" className={styles.cta} onClick={close}>
+            <NavLink to={href("/faire-un-don")} className={styles.cta} onClick={close}>
               {t.nav.donate}
+            </NavLink>
+            <NavLink
+              to={isUsa ? "/" : "/usa"}
+              className={styles.sectionLink}
+              onClick={close}
+            >
+              {isUsa ? `← ${t.nav.mali}` : `${t.nav.usa} →`}
             </NavLink>
           </nav>
 

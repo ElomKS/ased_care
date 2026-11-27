@@ -323,3 +323,26 @@ Autre point : le fallback `*` de `src/App.tsx` renvoie vers l'accueil. Les ancie
 - **Limites** : recon publique uniquement ; aucun accès au panneau d'hébergement, à la base de données ou à l'admin WordPress ; les versions sans `ver=` dans les assets n'ont pas pu être déterminées ; les pages protégées ou derrière un formulaire n'ont pas été testées.
 
 *Instantané au 27/11/2026 — les versions et statuts peuvent évoluer.*
+
+---
+
+## 9. Extension ASED USA (branche `asedcare/usa`)
+
+La branche `asedcare/usa` reprend les mêmes composants et les mêmes types de pages que le site Mali, sous le préfixe `/usa`. Les contenus FR/EN sont définis dans `src/i18n/usa.ts` et fusionnés avec les traductions principales dans `src/i18n/LanguageContext.tsx` : toute clé non redéfinie reste héritée du site Mali.
+
+```mermaid
+flowchart LR
+    U["Visiteur"] --> R{"URL"}
+    R -->|"/" et pages standards| M["Site Mali<br/>ASED Care — Kidal"]
+    R -->|"/usa" et pages /usa/*| USA["Section USA<br/>ASED USA — vêtements, repas, loisirs"]
+    M --> S["Switch header/footer<br/>→ ASED USA"]
+    USA --> S2["Switch header/footer<br/>→ Retour au Mali"]
+    USA --> F["Formulaires démo<br/>USD, aucun paiement réel"]
+    USA --> SEO["SEO dédié<br/>titres, canonical, sitemap /usa/*"]
+```
+
+- Navigation, liens internes et CTA sont préfixés automatiquement via `href()` du contexte de langue.
+- Les redirections historiques sont aussi disponibles sous `/usa` (`/usa/donner` → `/usa/faire-un-don`, etc.).
+- Les pages système GiveWP (`donation-*`, `donor-dashboard`) existent également en version USA avec des textes adaptés.
+- Les médias restent locaux (`public/media/`) ; la galerie USA précise qu'il s'agit de photos d'illustration d'ASED Care en attendant des visuels des activités américaines.
+- L'équipe USA et les actualités USA sont volontairement marquées « À compléter » : aucun nom ou événement n'a été inventé.

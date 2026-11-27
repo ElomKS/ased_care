@@ -14,7 +14,7 @@ function kindFromPath(pathname: string): Kind {
 
 export default function Donor() {
   const { pathname } = useLocation();
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
   const kind = kindFromPath(pathname);
   const icon = { success: "♥", failed: "!", history: "◷", dashboard: "✦" }[kind];
   const title = {
@@ -39,10 +39,10 @@ export default function Donor() {
           <p>{text}</p>
           <p className={local.note}>{t.donor.demoNote}</p>
           <div className={styles.actions}>
-            <Link to="/faire-un-don" className={styles.btn}>
+            <Link to={href("/faire-un-don")} className={styles.btn}>
               {t.donor.cta}
             </Link>
-            <Link to="/nous-contacter" className={`${styles.btn} ${styles.btnSecondary}`}>
+            <Link to={href("/nous-contacter")} className={`${styles.btn} ${styles.btnSecondary}`}>
               {t.nav.contact}
             </Link>
           </div>

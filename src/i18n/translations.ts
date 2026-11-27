@@ -2,6 +2,10 @@ export type Lang = "fr" | "en";
 
 export const translations = {
   fr: {
+    brand: {
+      name: "ASED Care",
+      tagline: "Aide et Soutien à l'Enfant Démuni",
+    },
     nav: {
       association: "Notre association",
       team: "Notre équipe",
@@ -15,6 +19,8 @@ export const translations = {
       donate: "Faire un geste",
       sponsor: "Parrainer un enfant",
       home: "Accueil",
+      usa: "ASED USA",
+      mali: "Retour au Mali",
       actions: "Agir",
       takeAction: "Agir",
     },
@@ -55,6 +61,14 @@ export const translations = {
         "ASED est née dans le quartier Kassabougou à Kidal, au sein de familles démunies. D'abord un soutien entre voisins pour scolariser et nourrir les enfants, l'association a structuré ses actions : état civil, école, santé, alimentation et vêtements.",
       ctaGallery: "Voir la galerie photo",
       badge: "Association · Kidal, Mali",
+      brandEyebrow: "ASED Care",
+      historyEyebrow: "Kidal · Mali",
+      floatYear: "1999",
+      floatPlace: "Kidal, Mali",
+      heroAltMain: "Membres et enfants d'ASED à Kidal",
+      heroAltHousing: "Habitations des familles démunies, quartier Kassabougou",
+      heroAltChildren: "Enfants accompagnés par ASED",
+      historyAlt: "2006 — Photo des membres d'ASED",
       impactTitle: "Chaque geste change une vie",
       impactText:
         "Rejoignez celles et ceux qui rendent l'école, la santé et la dignité accessibles aux enfants de Kidal.",
@@ -226,6 +240,7 @@ export const translations = {
       intro:
         "Votre don finance l'éducation, l'alimentation, la santé et l'habillement des enfants de Kidal. Remplissez le formulaire : l'association vous recontactera pour finaliser le don (démo — aucun paiement en ligne réel pour l'instant).",
       amountLabel: "Montant du don (€)",
+      currency: "€",
       presets: ["10", "25", "50", "100"],
       nameLabel: "Nom complet",
       emailLabel: "Adresse e-mail",
@@ -268,6 +283,10 @@ export const translations = {
         "ASED Care — Aide et Soutien à l'Enfant Démuni. Association d'aide aux enfants démunis à Kidal, Mali.",
       links: "Navigation",
       contactTitle: "Contact",
+      socialTitle: "Suivre",
+      facebook: "Facebook",
+      facebookMali: "Facebook (ASED Mali)",
+      location: "Kidal, Mali",
       rights: "Tous droits réservés.",
       langLabel: "Langue",
     },
@@ -367,9 +386,14 @@ export const translations = {
     common: {
       learnMore: "En savoir plus",
       close: "Fermer",
+      menu: "Menu",
     },
   },
   en: {
+    brand: {
+      name: "ASED Care",
+      tagline: "Aid and Support for the Destitute Child",
+    },
     nav: {
       association: "Our association",
       team: "Our team",
@@ -383,6 +407,8 @@ export const translations = {
       donate: "Make a gesture",
       sponsor: "Sponsor a child",
       home: "Home",
+      usa: "ASED USA",
+      mali: "Back to Mali",
       actions: "Take action",
       takeAction: "Take action",
     },
@@ -423,6 +449,14 @@ export const translations = {
         "ASED was born in the Kassabougou neighborhood of Kidal, among destitute families. What began as support between neighbors to send children to school and feed them became a structured association: civil registry, school, health, food and clothing.",
       ctaGallery: "View the photo gallery",
       badge: "Association · Kidal, Mali",
+      brandEyebrow: "ASED Care",
+      historyEyebrow: "Kidal · Mali",
+      floatYear: "1999",
+      floatPlace: "Kidal, Mali",
+      heroAltMain: "ASED members and children in Kidal",
+      heroAltHousing: "Homes of destitute families, Kassabougou neighborhood",
+      heroAltChildren: "Children accompanied by ASED",
+      historyAlt: "2006 — Photo of ASED members",
       impactTitle: "Every gesture changes a life",
       impactText:
         "Join those making school, healthcare and dignity accessible to children in Kidal.",
@@ -594,6 +628,7 @@ export const translations = {
       intro:
         "Your donation funds education, food, health and clothing of children in Kidal. Fill in the form: the association will contact you to complete the donation (demo — no real online payment for now).",
       amountLabel: "Donation amount (€)",
+      currency: "€",
       presets: ["10", "25", "50", "100"],
       nameLabel: "Full name",
       emailLabel: "Email address",
@@ -636,6 +671,10 @@ export const translations = {
         "ASED Care — Aid and Support for the Destitute Child. Association helping destitute children in Kidal, Mali.",
       links: "Navigation",
       contactTitle: "Contact",
+      socialTitle: "Follow",
+      facebook: "Facebook",
+      facebookMali: "Facebook (ASED Mali)",
+      location: "Kidal, Mali",
       rights: "All rights reserved.",
       langLabel: "Language",
     },
@@ -735,6 +774,7 @@ export const translations = {
     common: {
       learnMore: "Learn more",
       close: "Close",
+      menu: "Menu",
     },
   },
 } as const;

@@ -5,7 +5,7 @@ import styles from "./pages.module.css";
 const icons = ["🎯", "🏫", "🩺"];
 
 export default function Mission() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <>
@@ -36,7 +36,7 @@ export default function Mission() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <Link to="/faire-un-don" className={styles.btn}>
+          <Link to={href("/faire-un-don")} className={styles.btn}>
             {t.mission.cta}
           </Link>
         </div>

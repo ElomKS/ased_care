@@ -106,6 +106,16 @@
   color: rgb(255 241 204 / 0.68);
 }
 
+.bottom a {
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 800px) {
   .grid {
     grid-template-columns: 1fr 1fr;

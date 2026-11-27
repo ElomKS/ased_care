@@ -111,6 +111,18 @@
   color: var(--ink) !important;
 }
 
+.sectionLink {
+  border: 1px solid var(--terra-300) !important;
+  background: var(--terra-100) !important;
+  color: var(--terra-800) !important;
+  font-weight: 700 !important;
+  padding-inline: 0.7rem !important;
+}
+
+.sectionLink:hover {
+  background: var(--terra-200) !important;
+}
+
 .dropdown {
   position: relative;
 }

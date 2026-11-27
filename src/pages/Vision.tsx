@@ -5,7 +5,7 @@ import styles from "./pages.module.css";
 const icons = ["📚", "🍚"];
 
 export default function Vision() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
 
   return (
     <>
@@ -30,7 +30,7 @@ export default function Vision() {
         <blockquote className={styles.quote}>{t.vision.quote}</blockquote>
 
         <div className={styles.actions}>
-          <Link to="/notre-mission" className={styles.btn}>
+          <Link to={href("/notre-mission")} className={styles.btn}>
             {t.vision.cta} →
           </Link>
         </div>
